@@ -1,0 +1,893 @@
+
+/* =========================================
+   1. GOOGLE FONT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================================
+   2. ROOT VARIABLES
+========================================= */
+
+:root {
+    --bg: #0b1220;
+    --bg-secondary: #111c2e;
+
+    --card: rgba(24, 37, 57, 0.78);
+    --card-light: rgba(255, 255, 255, 0.045);
+
+    --accent: #63d9e8;
+    --accent-soft: rgba(99, 217, 232, 0.15);
+
+    --pink: #f18ac2;
+    --pink-soft: rgba(241, 138, 194, 0.15);
+
+    --text: #f3f6fc;
+    --muted: #96a6bd;
+
+    --border: rgba(255, 255, 255, 0.09);
+
+    --shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+
+    --radius: 22px;
+}
+
+
+/* =========================================
+   3. THEME VARIABLES
+========================================= */
+
+body[data-theme="ocean"] {
+    --bg: #071c2b;
+    --bg-secondary: #0b3045;
+    --card: rgba(13, 58, 79, 0.85);
+    --accent: #67e8f9;
+    --accent-soft: rgba(103, 232, 249, 0.15);
+    --pink: #fbbf77;
+    --pink-soft: rgba(251, 191, 119, 0.15);
+}
+
+body[data-theme="lavender"] {
+    --bg: #211b36;
+    --bg-secondary: #302448;
+    --card: rgba(61, 48, 88, 0.85);
+    --accent: #c4b5fd;
+    --accent-soft: rgba(196, 181, 253, 0.15);
+    --pink: #f9a8d4;
+    --pink-soft: rgba(249, 168, 212, 0.15);
+}
+
+body[data-theme="sunset"] {
+    --bg: #2d1d29;
+    --bg-secondary: #452735;
+    --card: rgba(82, 43, 57, 0.85);
+    --accent: #fdba74;
+    --accent-soft: rgba(253, 186, 116, 0.15);
+    --pink: #fb7185;
+    --pink-soft: rgba(251, 113, 133, 0.15);
+}
+
+
+/* =========================================
+   4. BASIC RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            var(--accent-soft),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            var(--pink-soft),
+            transparent 30%
+        ),
+        var(--bg);
+
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background 0.4s ease;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   5. BACKGROUND EFFECTS
+========================================= */
+
+.background-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-one {
+    top: 5%;
+    left: -120px;
+    background: var(--accent);
+}
+
+.glow-two {
+    bottom: 5%;
+    right: -120px;
+    background: var(--pink);
+}
+
+
+/* =========================================
+   6. MAIN CONTAINER
+========================================= */
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    width: 100%;
+    max-width: 570px;
+    animation: fadeIn 0.5s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   7. HOME SCREEN
+========================================= */
+
+.home-screen {
+    max-width: 540px;
+}
+
+.brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    margin-bottom: 38px;
+}
+
+.brand-icon {
+    color: var(--accent);
+    font-size: 22px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.hero h1,
+.game-brand h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(38px, 8vw, 57px);
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 span,
+.game-brand h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   8. SETUP CARD
+========================================= */
+
+.setup-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 30px;
+
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   9. FORM ELEMENTS
+========================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label,
+.customization-item label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.customization-item select {
+    width: 100%;
+    height: 46px;
+
+    border-radius: 11px;
+    border: 1px solid var(--border);
+
+    background: rgba(5, 13, 27, 0.35);
+
+    color: var(--text);
+    font-size: 14px;
+
+    padding: 0 14px;
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+.form-group input::placeholder {
+    color: #718096;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.customization-item select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-group select option,
+.customization-item select option {
+    background: var(--bg-secondary);
+    color: var(--text);
+}
+
+
+/* =========================================
+   10. BUTTONS
+========================================= */
+
+.primary-button,
+.secondary-button {
+    border: none;
+    border-radius: 12px;
+
+    padding: 14px 20px;
+
+    font-size: 14px;
+    font-weight: 800;
+
+    transition: all 0.25s ease;
+}
+
+.primary-button {
+    color: #071522;
+    background: linear-gradient(
+        120deg,
+        var(--accent),
+        color-mix(in srgb, var(--accent) 70%, white)
+    );
+
+    box-shadow: 0 7px 25px var(--accent-soft);
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px var(--accent-soft);
+}
+
+.primary-button:active,
+.secondary-button:active {
+    transform: scale(0.97);
+}
+
+.primary-button span {
+    margin-left: 10px;
+    font-size: 19px;
+}
+
+.secondary-button {
+    color: var(--text);
+    background: var(--card-light);
+    border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+#startButton {
+    width: 100%;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer-text {
+    color: #708198;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 28px;
+}
+
+
+/* =========================================
+   12. GAME HEADER
+========================================= */
+
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.game-brand {
+    text-align: center;
+}
+
+.game-brand h1 {
+    font-size: 25px;
+}
+
+.game-brand p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.icon-button {
+    padding: 10px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+
+    background: var(--card);
+    color: var(--text);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+.icon-button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+
+/* =========================================
+   13. SCOREBOARD
+========================================= */
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.score-card {
+    padding: 16px 8px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    background: var(--card);
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    box-shadow: var(--shadow);
+}
+
+.score-symbol {
+    font-family: 'Outfit', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.x-card .score-symbol {
+    color: var(--accent);
+    text-shadow: 0 0 15px var(--accent-soft);
+}
+
+.o-card .score-symbol {
+    color: var(--pink);
+    text-shadow: 0 0 15px var(--pink-soft);
+}
+
+.draw-card .score-symbol {
+    color: var(--muted);
+}
+
+.score-name {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.score-card strong {
+    font-size: 24px;
+    margin-top: 4px;
+}
+
+
+/* =========================================
+   14. TURN INFORMATION
+========================================= */
+
+.turn-information {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.turn-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 17px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    background: var(--card);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 1.5s infinite;
+}
+
+#gameMessage {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   15. GAME BOARD
+========================================= */
+
+.board-container {
+    display: flex;
+    justify-content: center;
+}
+
+.game-board {
+    width: min(100%, 390px);
+    aspect-ratio: 1 / 1;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 11px;
+}
+
+.cell {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(40px, 10vw, 65px);
+    font-weight: 800;
+
+    color: var(--text);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+}
+
+.cell:hover:empty {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+}
+
+.cell.x-mark {
+    color: var(--accent);
+    text-shadow: 0 0 22px var(--accent-soft);
+    animation: markPop 0.3s ease;
+}
+
+.cell.o-mark {
+    color: var(--pink);
+    text-shadow: 0 0 22px var(--pink-soft);
+    animation: markPop 0.3s ease;
+}
+
+.cell.winning-cell {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    animation: winnerGlow 0.9s infinite alternate;
+}
+
+
+/* =========================================
+   16. GAME CONTROLS
+========================================= */
+
+.game-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.game-controls button {
+    width: 100%;
+}
+
+
+/* =========================================
+   17. CUSTOMIZATION PANEL
+========================================= */
+
+.customization-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 15px;
+
+    margin-top: 24px;
+    padding: 17px;
+
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.customization-item {
+    flex: 1;
+}
+
+.customization-item select {
+    height: 38px;
+}
+
+.sound-button {
+    padding: 11px 13px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: var(--text);
+    background: var(--card-light);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+.sound-button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+
+/* =========================================
+   18. WINNER POPUP
+========================================= */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: rgba(3, 8, 18, 0.78);
+    backdrop-filter: blur(10px);
+
+    z-index: 100;
+    animation: fadeIn 0.3s ease;
+}
+
+.popup-card {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 23px;
+
+    box-shadow: var(--shadow);
+
+    animation: popupIn 0.4s ease;
+}
+
+.trophy {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: trophyBounce 1s infinite alternate;
+}
+
+.popup-eyebrow {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.popup-card h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.popup-card > p:not(.popup-eyebrow) {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.popup-buttons {
+    display: grid;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.popup-buttons button {
+    width: 100%;
+}
+
+
+/* =========================================
+   19. ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes markPop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.15);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes popupIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes trophyBounce {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes winnerGlow {
+    from {
+        box-shadow: 0 0 8px var(--accent-soft);
+    }
+
+    to {
+        box-shadow: 0 0 25px var(--accent-soft);
+    }
+}
+
+
+/* =========================================
+   20. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .app-container {
+        padding: 22px 14px;
+    }
+
+    .setup-card {
+        padding: 22px 18px;
+    }
+
+    .game-header {
+        gap: 7px;
+    }
+
+    .icon-button {
+        padding: 9px 8px;
+        font-size: 10px;
+    }
+
+    .game-brand h1 {
+        font-size: 19px;
+    }
+
+    .scoreboard {
+        gap: 7px;
+    }
+
+    .score-card {
+        padding: 13px 5px;
+    }
+
+    .score-name {
+        font-size: 9px;
+    }
+
+    .game-board {
+        gap: 8px;
+    }
+
+    .cell {
+        border-radius: 13px;
+    }
+
+    .customization-panel {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sound-button {
+        width: 100%;
+    }
+
+    .game-controls {
+        gap: 8px;
+    }
+
+    .game-controls button {
+        padding: 13px 8px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .score-name {
+        font-size: 8px;
+    }
+
+    .game-brand h1 {
+        font-size: 16px;
+    }
+}

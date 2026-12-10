@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tic Tac Toe | Java Edition</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-container">
+
+        <!-- HOME SCREEN -->
+        <section id="homeScreen" class="screen home-screen">
+
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <span>GAME STUDIO</span>
+            </div>
+
+            <div class="hero">
+                <p class="eyebrow">CLASSIC GAME • NEW EXPERIENCE</p>
+
+                <h1>
+                    TIC TAC <span>TOE</span>
+                </h1>
+
+                <p class="hero-description">
+                    A little strategy, a little fun,
+                    and a whole lot of competition.
+                </p>
+            </div>
+
+            <div class="setup-card">
+
+                <div class="section-heading">
+                    <h2>Let's Get Started</h2>
+                    <p>Customize your game before playing.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="playerX">Player X Name</label>
+                    <input
+                        type="text"
+                        id="playerX"
+                        placeholder="Enter player X name"
+                        maxlength="15"
+                        value="Player X">
+                </div>
+
+                <div class="form-group">
+                    <label for="playerO">Player O Name</label>
+                    <input
+                        type="text"
+                        id="playerO"
+                        placeholder="Enter player O name"
+                        maxlength="15"
+                        value="Player O">
+                </div>
+
+                <div class="form-group">
+                    <label for="gameMode">Game Mode</label>
+
+                    <select id="gameMode">
+                        <option value="twoPlayers">Two Players</option>
+                        <option value="computer">Play With Computer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="symbolSelect">Choose Your Symbol</label>
+
+                    <select id="symbolSelect">
+                        <option value="X">X</option>
+                        <option value="O">O</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Computer Difficulty</label>
+
+                    <select id="difficulty">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="themeSelect">Choose Theme</label>
+
+                    <select id="themeSelect">
+                        <option value="midnight">Midnight</option>
+                        <option value="ocean">Ocean</option>
+                        <option value="lavender">Lavender</option>
+                        <option value="sunset">Sunset</option>
+                    </select>
+                </div>
+
+                <button id="startButton" class="primary-button">
+                    PLAY GAME <span>→</span>
+                </button>
+
+            </div>
+
+            <p class="footer-text">
+                MADE WITH ♡ AND JAVA
+            </p>
+
+        </section>
+
+
+        <!-- GAME SCREEN -->
+        <section id="gameScreen" class="screen game-screen hidden">
+
+            <header class="game-header">
+
+                <button id="homeButton" class="icon-button">
+                    ← Home
+                </button>
+
+                <div class="game-brand">
+                    <h1>TIC TAC <span>TOE</span></h1>
+                    <p>LET THE GAME BEGIN</p>
+                </div>
+
+                <button id="musicButton" class="icon-button">
+                    ♫ Music OFF
+                </button>
+
+            </header>
+
+
+            <!-- SCOREBOARD -->
+            <section class="scoreboard">
+
+                <div class="score-card x-card">
+                    <span class="score-symbol">X</span>
+                    <span id="scoreXName" class="score-name">
+                        Player X
+                    </span>
+                    <strong id="scoreX">0</strong>
+                </div>
+
+                <div class="score-card draw-card">
+                    <span class="score-symbol">＝</span>
+                    <span class="score-name">Draws</span>
+                    <strong id="drawScore">0</strong>
+                </div>
+
+                <div class="score-card o-card">
+                    <span class="score-symbol">O</span>
+                    <span id="scoreOName" class="score-name">
+                        Player O
+                    </span>
+                    <strong id="scoreO">0</strong>
+                </div>
+
+            </section>
+
+
+            <!-- TURN STATUS -->
+            <div class="turn-information">
+
+                <div class="turn-indicator">
+                    <span class="live-dot"></span>
+                    <span id="turnStatus">Player X's Turn</span>
+                </div>
+
+                <p id="gameMessage">
+                    Make your move!
+                </p>
+
+            </div>
+
+
+            <!-- GAME BOARD -->
+            <section class="board-container">
+
+                <div id="gameBoard" class="game-board">
+
+                    <button class="cell" data-index="0"></button>
+                    <button class="cell" data-index="1"></button>
+                    <button class="cell" data-index="2"></button>
+
+                    <button class="cell" data-index="3"></button>
+                    <button class="cell" data-index="4"></button>
+                    <button class="cell" data-index="5"></button>
+
+                    <button class="cell" data-index="6"></button>
+                    <button class="cell" data-index="7"></button>
+                    <button class="cell" data-index="8"></button>
+
+                </div>
+
+            </section>
+
+
+            <!-- GAME CONTROLS -->
+            <div class="game-controls">
+
+                <button id="restartButton" class="secondary-button">
+                    ↻ Restart Game
+                </button>
+
+                <button id="newGameButton" class="primary-button">
+                    New Game →
+                </button>
+
+            </div>
+
+
+            <!-- THEME AND MUSIC CONTROLS -->
+            <section class="customization-panel">
+
+                <div class="customization-item">
+
+                    <label for="gameTheme">
+                        Appearance
+                    </label>
+
+                    <select id="gameTheme">
+                        <option value="midnight">Midnight</option>
+                        <option value="ocean">Ocean</option>
+                        <option value="lavender">Lavender</option>
+                        <option value="sunset">Sunset</option>
+                    </select>
+
+                </div>
+
+                <button id="soundButton" class="sound-button">
+                    ♫ Sound Effects ON
+                </button>
+
+            </section>
+
+
+            <p class="footer-text">
+                THINK SMART • PLAY FAIR • HAVE FUN
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- WINNER POPUP -->
+    <div id="winnerPopup" class="popup-overlay hidden">
+
+        <div class="popup-card">
+
+            <div class="trophy">🏆</div>
+
+            <p class="popup-eyebrow">GAME COMPLETED</p>
+
+            <h2 id="winnerTitle">Congratulations!</h2>
+
+            <p id="winnerMessage">
+                You played an amazing game.
+            </p>
+
+            <div class="popup-buttons">
+
+                <button id="playAgainButton" class="primary-button">
+                    Play Again
+                </button>
+
+                <button id="popupHomeButton" class="secondary-button">
+                    Back to Home
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
